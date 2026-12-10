@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listas de material escolar — Pago Barato</title>
+<meta name="description" content="Listas de material escolar por escola e série, com checklist para marcar o que já comprou e o menor preço de cada item.">
+<link rel="icon" type="image/png" href="logo-pagobarato-redonda.png">
+<link rel="canonical" href="https://pagobarato.com.br/listas-material.html">
+<meta property="og:title" content="Listas de material escolar — Pago Barato">
+<meta property="og:description" content="Escolha a escola e a série: checklist do material com o menor preço de cada item.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google Analytics 4 (mesma propriedade das outras páginas do PB). -->
+<script>
+    var PB_GA_ID = "G-1SWXXY0LTY";
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (PB_GA_ID) {
+        var ga = document.createElement("script");
+        ga.async = true;
+        ga.src = "https://www.googletagmanager.com/gtag/js?id=" + PB_GA_ID;
+        document.head.appendChild(ga);
+        gtag("js", new Date());
+        gtag("config", PB_GA_ID, {
+            origem: new URLSearchParams(location.search).get("origem") || "direto"
+        });
+    }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #F6F4EF;
+        --ink: #1C1A17;
+        --ink-soft: #6B6459;
+        --ink-softer: #9A9182;
+        --line: #E7E2D8;
+        --card: #FFFFFF;
+        --accent: #FF5A1F;
+        --accent-ink: #B23D0E;
+        --accent-bg: #FFF0E8;
+        --good: #1F7A4D;
+        --good-bg: #E7F5EC;
+        --shadow-md: 0 6px 18px rgba(28,26,23,.06);
+        --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: radial-gradient(1200px 500px at 50% -200px, #FFE6D6 0%, transparent 60%), var(--bg);
+        color: var(--ink); margin: 0; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    .wrap { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+    .site-header { background: rgba(255,255,255,.85); backdrop-filter: saturate(160%) blur(10px); padding: 12px 0; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo img { height: 32px; display: block; }
+    .header-link { font-size: .82rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; }
+    .header-link:hover { color: var(--accent); }
+
+    .hero { padding: 36px 0 20px; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-bg); color: var(--accent-ink); font-size: .72rem; font-weight: 700; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px; text-transform: uppercase; margin-bottom: 14px; border: 1px solid #FFD9C2; }
+    .hero h1 { font-family: 'Sora', sans-serif; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em; line-height: 1.1; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1rem; color: var(--ink-soft); max-width: 600px; margin: 0 auto; line-height: 1.55; }
+
+    .busca { display: block; width: 100%; max-width: 420px; margin: 22px auto 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: .92rem; background: var(--card); box-shadow: var(--shadow-md); }
+    .busca:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .atualizacao { text-align: center; font-size: .75rem; color: var(--ink-soft); margin: 12px 0 0; }
+
+    .escola { margin-top: 34px; }
+    .escola + .escola { margin-top: 44px; }
+    .escola h2 { font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+    .escola .ano { font-size: .82rem; color: var(--ink-soft); margin-top: 2px; }
+    .segmento { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin: 22px 0 8px; }
+    .series { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+    .serie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; text-decoration: none; color: inherit; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .serie:first-child { border-top: 0; }
+    a.serie:hover { background: var(--accent-bg); }
+    .serie-nome { font-weight: 700; font-size: .95rem; }
+    .serie-info { font-size: .8rem; color: var(--ink-soft); font-weight: 600; }
+    .serie-info.feito, .turma small { color: var(--good); }
+    .turmas { display: flex; flex-wrap: wrap; gap: 8px; }
+    .turma { font-size: .8rem; font-weight: 700; text-decoration: none; color: var(--accent-ink); background: var(--accent-bg); border: 1px solid #FFD9C2; padding: 6px 12px; border-radius: 999px; }
+    .turma:hover { border-color: var(--accent); }
+
+    .vazio { border: 1px dashed var(--line); border-radius: var(--radius); padding: 36px; text-align: center; font-size: .9rem; color: var(--ink-soft); margin-top: 30px; }
+
+    footer { text-align: center; font-size: .78rem; color: var(--ink-soft); padding: 40px 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrap header-row">
+        <a href="index.html" class="logo"><img src="logo-pagobarato.png" alt="Pago Barato"></a>
+        <a href="index.html" class="header-link">Ver todas as ofertas →</a>
+    </div>
+</header>
+
+<div class="wrap">
+    <section class="hero">
+        <span class="badge">✦ Volta às aulas</span>
+        <h1>Listas de <span>material escolar</span></h1>
+        <p>Escolha a escola e a série: a lista completa, com checklist para marcar o que já comprou e o menor preço que encontramos para cada item.</p>
+        <input id="busca" class="busca" type="search" placeholder="Buscar por escola ou série…" aria-label="Buscar por escola ou série">
+        <p id="atualizacao" class="atualizacao"></p>
+    </section>
+
+    <div id="lista" aria-live="polite"><div class="vazio">Carregando listas…</div></div>
+
+    <footer>© 2026 <strong>Pago Barato</strong><br>Ofertas selecionadas. Preços sujeitos a alteração pelas lojas.<br>Não exibimos gráficos nem histórico de preços.<br>Como Associado da Amazon, ganhamos com compras qualificadas.<br>Os preços da Amazon não estão incluídos em rastreamento ou gráfico de preços.<br>Os preços e a disponibilidade dos produtos estão corretos na data/horário indicados e poderão sofrer alterações.</footer>
+</div>
+
+<script>
+    // A mesma chave de lista-material.html: aqui só mostra o progresso do checklist.
+    const CHAVE = "pb-lista-material-v1:";
+    const $lista = document.getElementById("lista");
+    const $busca = document.getElementById("busca");
+    let listas = [];
+
+    function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function marcados(slug) {
+        try { return JSON.parse(localStorage.getItem(CHAVE + slug)) || []; }
+        catch (e) { return []; }
+    }
+
+    function link(l) {
+        return "lista-material.html?l=" + encodeURIComponent(l.slug);
+    }
+
+    // "12/40 ✓" quando já marcou algo no checklist; senão o total de itens.
+    function info(l, curto) {
+        const total = (l.itens || []).length;
+        const ids = new Set(marcados(l.slug));
+        const feitos = (l.itens || []).filter(i => ids.has(i.id)).length;
+        if (feitos) return { texto: `${feitos}/${total} ✓`, feito: true };
+        return { texto: curto ? `${total}` : `${total} ${total === 1 ? "item" : "itens"}`, feito: false };
+    }
+
+    // "1º ano bilíngue" → série "1º ano", turma "bilíngue"; "2º ano (manhã)" → turma "manhã".
+    function separarTurma(titulo) {
+        const t = (titulo || "").trim();
+        let m = t.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+        if (m) return { serie: m[1].trim(), turma: m[2].trim() };
+        m = t.match(/^(\d+º\s+ano)\s+(.+)$/i);
+        if (m) return { serie: m[1], turma: m[2] };
+        return { serie: t, turma: null };
+    }
+
+    // Escola → segmento → série → turmas. Segmentos na ordem escolar; séries numeradas em ordem de número.
+    const ORDEM_SEGMENTO = ["Educação Infantil", "Ensino Fundamental I", "Ensino Fundamental II", "Ensino Médio"];
+    function agrupar(base) {
+        const escolas = new Map();
+        base.forEach((l, idx) => {
+            const chave = (l.escola || "") + "|" + (l.anoLetivo || "");
+            if (!escolas.has(chave)) escolas.set(chave, { escola: l.escola, anoLetivo: l.anoLetivo, segmentos: new Map() });
+            const segs = escolas.get(chave).segmentos;
+            const seg = (l.segmento || "").trim();
+            if (!segs.has(seg)) segs.set(seg, new Map());
+            const { serie, turma } = separarTurma(l.titulo);
+            const series = segs.get(seg);
+            const k = serie.toLowerCase();
+            if (!series.has(k)) {
+                const n = serie.match(/(\d+)/);
+                series.set(k, { nome: serie, ordem: n ? +n[1] : 1000 + idx, listas: [] });
+            }
+            series.get(k).listas.push({ l, turma });
+        });
+        const pos = s => { const i = ORDEM_SEGMENTO.indexOf(s); return i < 0 ? 99 : i; };
+        return [...escolas.values()].map(e => ({
+            ...e,
+            segmentos: [...e.segmentos.entries()]
+                .sort((a, b) => pos(a[0]) - pos(b[0]))
+                .map(([nome, series]) => ({ nome, series: [...series.values()].sort((a, b) => a.ordem - b.ordem) })),
+        }));
+    }
+
+    function linhaSerie(s) {
+        const nome = esc(s.nome.charAt(0).toUpperCase() + s.nome.slice(1));
+        if (s.listas.length === 1 && !s.listas[0].turma) {
+            const i = info(s.listas[0].l, false);
+            return `<a class="serie" href="${link(s.listas[0].l)}">
+                <span class="serie-nome">${nome}</span>
+                <span class="serie-info ${i.feito ? "feito" : ""}">${i.texto} ›</span>
+            </a>`;
+        }
+        // Sem turma = "regular" quando a mesma série tem outra turma (ex.: bilíngue).
+        const turmas = s.listas
+            .slice()
+            .sort((a, b) => (a.turma || "").localeCompare(b.turma || "", "pt-BR"))
+            .map(({ l, turma }) => {
+                const i = info(l, true);
+                return `<a class="turma" href="${link(l)}" title="${esc(l.titulo)}">${esc(turma ? turma.charAt(0).toUpperCase() + turma.slice(1) : "Regular")}${i.feito ? ` <small>${i.texto}</small>` : ""}</a>`;
+            }).join("");
+        return `<div class="serie"><span class="serie-nome">${nome}</span><div class="turmas">${turmas}</div></div>`;
+    }
+
+    function casaBusca(l, q) {
+        return !q || [l.titulo, l.escola, l.segmento].some(t => (t || "").toLowerCase().includes(q));
+    }
+
+    function render() {
+        const q = $busca.value.trim().toLowerCase();
+        const base = listas.filter(l => casaBusca(l, q));
+        if (!base.length) {
+            $lista.innerHTML = `<div class="vazio">Nenhuma lista encontrada.</div>`;
+            return;
+        }
+        $lista.innerHTML = agrupar(base).map(e => `
+            <section class="escola">
+                <h2>${esc(e.escola || "Listas")}</h2>
+                ${e.anoLetivo ? `<div class="ano">Ano letivo ${esc(e.anoLetivo)}</div>` : ""}
+                ${e.segmentos.map(sg => `
+                    ${sg.nome ? `<div class="segmento">${esc(sg.nome)}</div>` : ""}
+                    <div class="series">${sg.series.map(linhaSerie).join("")}</div>`).join("")}
+            </section>`).join("");
+    }
+
+    fetch("listas-material.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject())
+        .then(d => {
+            listas = d.listas || [];
+            if (d.ultimaAtualizacao) document.getElementById("atualizacao").textContent = "Preços atualizados em " + d.ultimaAtualizacao;
+            render();
+        })
+        .catch(() => { $lista.innerHTML = `<div class="vazio">Listas em preparação. Volte em algumas horas.</div>`; });
+
+    $busca.addEventListener("input", render);
+</script>
+</body>
+</html>
