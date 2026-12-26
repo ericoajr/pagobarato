@@ -27,6 +27,19 @@
         });
     }
 </script>
+<!-- Pixel da Meta (anúncios das listas): o mesmo da cta.html do Pago Barato. -->
+<script>
+    var PB_PIXEL_ID = "2326990844733425";
+    if (PB_PIXEL_ID) {
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+            t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", PB_PIXEL_ID);
+        fbq("track", "PageView");
+    }
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
     :root {
@@ -138,7 +151,7 @@
 
     <div id="conteudo" class="hidden">
         <section class="topo">
-            <a href="listas-material.html" class="voltar">← Todas as listas</a>
+            <a id="voltar" href="listas-material.html" class="voltar">← Todas as listas</a>
             <div><span id="segmento" class="badge"></span></div>
             <h1 id="titulo"></h1>
             <div id="escola" class="escola-nome hidden"></div>
@@ -249,6 +262,9 @@
         el("pageDescription").setAttribute("content", resumo);
         el("segmento").textContent = "✦ " + (lista.segmento || "Material escolar");
         el("titulo").textContent = lista.titulo;
+        // Volta para as listas da mesma escola (mesmo slug de listas-material.html).
+        if (lista.escola) el("voltar").href = "listas-material.html?escola=" + lista.escola.normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         if (lista.escola) { el("escola").textContent = lista.escola; el("escola").classList.remove("hidden"); }
         el("descricao").textContent = resumo;
         el("meta").innerHTML = [lista.anoLetivo ? `📅 <strong>Ano letivo:</strong> ${esc(lista.anoLetivo)}` : "",
@@ -341,6 +357,17 @@
             posicao: Number(a.dataset.posicao),
             loja: lojaDoLink(a.href)
         });
+        // Conversão dos anúncios das listas (mesmo nome de evento do Cura Domus).
+        try {
+            if (typeof window.fbq === "function") {
+                window.fbq("trackCustom", "OfertaClick", {
+                    loja: lojaDoLink(a.href),
+                    content_name: a.dataset.produto,
+                    pagina: "lista-material",
+                    lista: slug
+                });
+            }
+        } catch (_) { /* A medição nunca impede a abertura da oferta. */ }
     });
 </script>
 </body>

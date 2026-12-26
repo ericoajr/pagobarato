@@ -27,6 +27,19 @@
         });
     }
 </script>
+<!-- Pixel da Meta (anúncios das listas): o mesmo da cta.html do Pago Barato. -->
+<script>
+    var PB_PIXEL_ID = "2326990844733425";
+    if (PB_PIXEL_ID) {
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+            t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", PB_PIXEL_ID);
+        fbq("track", "PageView");
+    }
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
     :root {
@@ -68,6 +81,12 @@
     .busca:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
     .atualizacao { text-align: center; font-size: .75rem; color: var(--ink-soft); margin: 12px 0 0; }
 
+    .escolas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .escolas:empty { display: none; }
+    .escola-op { font: inherit; font-size: .84rem; font-weight: 700; color: var(--ink-soft); background: var(--card); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+    .escola-op:hover { border-color: var(--accent); }
+    .escola-op.ativa { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+
     .escola { margin-top: 34px; }
     .escola + .escola { margin-top: 44px; }
     .escola h2 { font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
@@ -104,6 +123,7 @@
         <h1>Listas de <span>material escolar</span></h1>
         <p>Escolha a escola e a série: a lista completa, com checklist para marcar o que já comprou e o menor preço que encontramos para cada item.</p>
         <input id="busca" class="busca" type="search" placeholder="Buscar por escola ou série…" aria-label="Buscar por escola ou série">
+        <div id="escolas" class="escolas" role="group" aria-label="Escola"></div>
         <p id="atualizacao" class="atualizacao"></p>
     </section>
 
@@ -117,7 +137,28 @@
     const CHAVE = "pb-lista-material-v1:";
     const $lista = document.getElementById("lista");
     const $busca = document.getElementById("busca");
+    const $escolas = document.getElementById("escolas");
     let listas = [];
+    let escolaAtual = ""; // slug da escola do link (?escola=iso-colegio-e-cursos); "" = todas
+
+    function slugEscola(v) {
+        return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function escolasDoJson() {
+        const m = new Map();
+        listas.forEach(l => { if (l.escola) m.set(slugEscola(l.escola), l.escola); });
+        return m;
+    }
+
+    // Botões de escola: só com mais de uma escola no JSON.
+    function renderEscolas() {
+        const escolas = escolasDoJson();
+        if (escolas.size < 2) { $escolas.innerHTML = ""; return; }
+        $escolas.innerHTML = [...escolas, ["", "Todas as escolas"]].map(([slug, nome]) =>
+            `<button type="button" class="escola-op ${escolaAtual === slug ? "ativa" : ""}" data-escola="${esc(slug)}" aria-pressed="${escolaAtual === slug}">${esc(nome)}</button>`).join("");
+    }
 
     function esc(v) {
         return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -205,7 +246,8 @@
 
     function render() {
         const q = $busca.value.trim().toLowerCase();
-        const base = listas.filter(l => casaBusca(l, q));
+        // A busca procura em todas as escolas; sem busca, só na escola escolhida.
+        const base = listas.filter(l => casaBusca(l, q) && (q || !escolaAtual || slugEscola(l.escola) === escolaAtual));
         if (!base.length) {
             $lista.innerHTML = `<div class="vazio">Nenhuma lista encontrada.</div>`;
             return;
@@ -224,11 +266,25 @@
         .then(d => {
             listas = d.listas || [];
             if (d.ultimaAtualizacao) document.getElementById("atualizacao").textContent = "Preços atualizados em " + d.ultimaAtualizacao;
+            const doLink = new URLSearchParams(location.search).get("escola") || "";
+            escolaAtual = escolasDoJson().has(doLink) ? doLink : "";
+            renderEscolas();
             render();
         })
         .catch(() => { $lista.innerHTML = `<div class="vazio">Listas em preparação. Volte em algumas horas.</div>`; });
 
     $busca.addEventListener("input", render);
+
+    $escolas.addEventListener("click", ev => {
+        const b = ev.target.closest(".escola-op");
+        if (!b) return;
+        escolaAtual = b.dataset.escola;
+        const url = new URL(location.href);
+        if (escolaAtual) url.searchParams.set("escola", escolaAtual); else url.searchParams.delete("escola");
+        history.replaceState(null, "", url);
+        renderEscolas();
+        render();
+    });
 </script>
 </body>
 </html>
